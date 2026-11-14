@@ -6,7 +6,7 @@
 Database calls are often the slowest part of a request, so they are the first thing you want to see in a trace. But the text of a query often contains the very data you must protect: names, emails, account numbers. Good database instrumentation records enough to find slow queries and nothing that identifies a person. In this article we go through the pieces and how to strike that balance.
 
 ## SQL {#sql}
-SQL, or Structured Query Language, is the standard language for asking questions of a relational database. A query says what you want, for example "all orders for customer 42 from this month", and the database finds it. Most applications build SQL text from user input and send it to the database, and each such call is a good candidate for a span.
+SQL, or Structured Query Language, is the standard language for asking questions of a relational database. A query says what you want, for example "all orders for customer 42 from this month", and the database finds it. Applications send SQL text to the database, and each such call is a good candidate for a span.
 
 ## SELECT {#select}
 When you only want to look at data, without changing it, you write a `SELECT`. It is the statement that fetches rows from a table. Other common statements are `INSERT` to add rows, `UPDATE` to change them and `DELETE` to remove them. If a span names the kind of statement, `SELECT` or `INSERT`, that says what sort of work was done without showing any of the values. Telemetry usually records it in the `db.operation` attribute.
@@ -56,7 +56,7 @@ A database span built with the standard attributes then looks like this:
 
 Now put it to use. Group spans by `db.statement`. If this one shape accounts for 60 percent of the database time, an index on `email` is the first thing to try. If the values had been recorded, 10,000 requests would have produced 10,000 different statements, which is 10,000 groups of one, and the pattern would be invisible. Real emails would also be sitting in the trace database.
 
-This regular-expression approach is a teaching example. Real sanitizers handle more cases, such as numbers in strings and comments, so prefer the one in your instrumentation library.
+The two replacement rules above are regular expressions, short patterns that match text, and this approach is a teaching example. Real sanitizers handle more cases, such as numbers in strings and comments, so prefer the one in your instrumentation library.
 
 ## A common mistake {#mistake}
 A common slip is to enable full statement capture in production without checking what it records. A debugging setting then becomes a privacy incident. Another slip is trusting a sanitizer without testing it on your own queries.

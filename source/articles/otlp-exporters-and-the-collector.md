@@ -52,7 +52,7 @@ service:
 
 This is how the data flows.
 
-1. The application's exporter sends spans in OTLP to `localhost:4317`, which takes under a millisecond.
+1. The application's exporter sends spans in OTLP to `localhost:4317`, which is a quick local hop on the same machine.
 2. The Collector receives them, batches them and forwards them over HTTP to the back end.
 3. If the back end is unreachable for a minute, the Collector holds the data and retries. The application is not slowed.
 

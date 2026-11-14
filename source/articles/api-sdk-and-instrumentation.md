@@ -21,7 +21,7 @@ A no-op, short for "no operation", is what happens when code calls the API and n
 That is why a library can safely include instrumentation. It is also why you may see no telemetry if you forgot to set up the SDK. When data is missing, check first that the SDK is configured.
 
 ## Manual instrumentation {#manual-instrumentation}
-Manual instrumentation is telemetry code that you write by hand to capture your own business logic, the parts of the application that no general library can know about. For example, you wrap a "calculate discount" function in a span and record the size of the discount as an attribute.
+Manual instrumentation is telemetry code that you write by hand to capture your own business logic, the parts of the application that no general library can know about. For example, you wrap a "calculate discount" function in a span and record the number of items in the order as an attribute.
 
 It gives you the most meaningful data, because you choose what to measure and what to call it. The price is effort, and the need to keep the code up to date. Use it for the business operations that matter most to you.
 
