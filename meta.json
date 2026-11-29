@@ -94,5 +94,6 @@
     "Common Pitfalls",
     "OpenTelemetry on Kubernetes",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "opentelemetry.yaaddi"
 }
