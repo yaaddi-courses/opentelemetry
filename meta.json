@@ -4,7 +4,7 @@
   "description": "The vendor-neutral standard for traces, metrics, and logs — from a single span to a full Collector pipeline in production. The final deck (running OTel on Kubernetes) goes smoothly if you already know pods and Deployments — see this app's Kubernetes Fundamentals course first if those are new.",
   "image": "cover.png",
   "file": "opentelemetry.zip",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "tags": [
     "observability",
     "opentelemetry",
@@ -52,6 +52,11 @@
       "version": "1.1.5",
       "date": "2026-11-14",
       "notes": "Haiku review fixes: corrected factual errors and cards that did not match what their lesson teaches."
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-12-03",
+      "notes": "Added an example to a glossary definition."
     }
   ],
   "toc": [
