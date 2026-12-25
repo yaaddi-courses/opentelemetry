@@ -1,6 +1,6 @@
 # OTLP, exporters and the Collector
 
-**Covers:** OTLP, Exporter, Collector
+**Covers:** OTLP, Exporter, Collector, gRPC, HTTP
 
 ## How telemetry leaves your application {#overview}
 Once the application has produced spans, metrics and logs, they have to get to a place where people can look at them. Three pieces make up that journey. A format says how the data is written. An exporter in the application sends it. And, optionally, a separate program in the middle receives, adjusts and forwards it. If you understand these three, you can explain almost every OpenTelemetry setup you will meet.
@@ -20,6 +20,12 @@ The Collector is an optional but recommended standalone program that sits betwee
 
 Why add it? Applications can send data quickly to something nearby and move on, and the Collector handles retries and buffering if the back end is slow. You can change back ends, thin out the data, remove sensitive fields or send a copy to a second destination by changing the Collector's configuration, with no change to any application. It also keeps the API keys for the back end in one place, and not in every service.
 
+## gRPC {#grpc}
+gRPC is a framework that lets one program call functions on another machine. It runs over HTTP/2 and is one of the two common ways to carry OTLP.
+
+## HTTP {#http}
+HTTP, the Hypertext Transfer Protocol, is the request and response protocol of the web. OTLP can travel over it directly.
+
 ## A worked example {#example}
 Let's configure an application to send to a Collector, and the Collector to send on to a back end.
 
@@ -37,23 +43,23 @@ receivers:
   otlp:
     protocols:
       grpc:
-processors:
-  batch:
 exporters:
-  otlphttp:
+  otlp_http:
     endpoint: https://backend.example.com
+    sending_queue:
+      batch:
+        enabled: true
 service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [batch]
-      exporters: [otlphttp]
+      exporters: [otlp_http]
 ```
 
 This is how the data flows.
 
 1. The application's exporter sends spans in OTLP to `localhost:4317`, which is a quick local hop on the same machine.
-2. The Collector receives them, batches them and forwards them over HTTP to the back end.
+2. The Collector receives them, batches them in the exporter and forwards them over HTTP to the back end. Older guides use a separate `batch` processor and the name `otlphttp`; the processor is deprecated and the exporter is now `otlp_http`.
 3. If the back end is unreachable for a minute, the Collector holds the data and retries. The application is not slowed.
 
 Now compare two ways of changing the back end across 30 services. Without a Collector, each service's exporter points to the back end, so all 30 must be reconfigured and redeployed. With a Collector, only its `endpoint` line changes. That is 1 change in place of 30.

@@ -11,7 +11,7 @@ A span is one timed unit of work inside a trace, such as "handle this web reques
 Think of the trace as a project and the spans as its tasks. Each task has a start and an end, and some tasks are made of smaller ones.
 
 ## Span attribute {#span-attribute}
-A span attribute is a key-value pair attached to a span to add searchable detail, such as `http.status_code=200` or `db.system=postgresql`. Attributes turn a bare timing into something you can filter and group: "show me all slow spans where the payment method was card and the region was Berlin".
+A span attribute is a key-value pair attached to a span to add searchable detail, such as `http.response.status_code=200` or `db.system.name=postgresql`. Attributes turn a bare timing into something you can filter and group: "show me all slow spans where the payment method was card and the region was Berlin".
 
 Choose attributes that you will actually search by. Keep them small, and never put secrets or personal data in them.
 
@@ -47,10 +47,10 @@ A checkout request makes four spans.
 
 | Span | Parent | Kind | Duration | Attributes |
 |---|---|---|---|---|
-| `POST /checkout` | none (root) | server | 950 ms | `http.status_code=200` |
+| `POST /checkout` | none (root) | server | 950 ms | `http.response.status_code=200` |
 | `charge-card` | `POST /checkout` | client | 900 ms | `payment.method=card` |
-| `POST /charge` (payment service) | `charge-card` | server | 890 ms | `http.status_code=200` |
-| `INSERT order` | `POST /checkout` | client | 20 ms | `db.system=postgresql` |
+| `POST /charge` (payment service) | `charge-card` | server | 890 ms | `http.response.status_code=200` |
+| `INSERT order` | `POST /checkout` | client | 20 ms | `db.system.name=postgresql` |
 
 All four share the trace ID `0af7651916cd43dd8448eb211c80319c`, and each has its own span ID.
 

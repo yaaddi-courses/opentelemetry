@@ -1,6 +1,6 @@
 # Resources: describing who produced the telemetry
 
-**Covers:** Resource attribute, service.name, K8s, Resource detector, OS
+**Covers:** Resource attribute, service.name, K8s, Resource detector, OS, Kubernetes, pod
 
 ## Not every detail belongs to a single request {#overview}
 A span attribute describes one request: which route, which status. But some facts do not change from request to request: which service this is, which version, which machine, which cluster. If you repeated them on every span, you would waste space and invite mistakes. OpenTelemetry attaches them once, to the whole process, as a resource.
@@ -24,12 +24,18 @@ A resource detector is a piece of SDK setup that fills in resource attributes au
 
 Detectors save effort and avoid typos. Use the ones that match where your code runs, such as a Kubernetes detector in a cluster and a cloud detector on a cloud platform. You can also supply values through the standard environment variable `OTEL_RESOURCE_ATTRIBUTES`.
 
+## Kubernetes {#kubernetes}
+Kubernetes is an open-source system that runs containers across many machines, restarting and scaling them as needed.
+
+## Pod {#pod}
+A pod is the smallest unit Kubernetes runs. It holds one or more containers that share a network address. A detector or the Collector can record the pod's name.
+
 ## A worked example {#example}
 A service runs in three pods. We set the resource in an environment variable, with no code change.
 
 ```bash
 export OTEL_SERVICE_NAME=checkout
-export OTEL_RESOURCE_ATTRIBUTES="service.version=2.4.1,deployment.environment=production"
+export OTEL_RESOURCE_ATTRIBUTES="service.version=2.4.1,deployment.environment.name=production"
 ```
 
 Add a detector in the SDK and the pod name, the cluster and the operating system come for free. A span from one pod then carries these resource attributes:
@@ -38,7 +44,7 @@ Add a detector in the SDK and the pod name, the cluster and the operating system
 |---|---|
 | `service.name` | `checkout` |
 | `service.version` | `2.4.1` |
-| `deployment.environment` | `production` |
+| `deployment.environment.name` | `production` |
 | `k8s.pod.name` | `checkout-7d9f-abc12` |
 | `os.type` | `linux` |
 

@@ -1,6 +1,6 @@
 # Passing context between services
 
-**Covers:** W3C Trace Context, traceparent, W3C, Baggage, Context propagation, RabbitMQ
+**Covers:** W3C Trace Context, traceparent, W3C, Baggage, Context propagation, RabbitMQ, Kafka
 
 ## How a trace stays one trace {#overview}
 When a request moves from one service to the next, each service creates its own spans. For those spans to be assembled into a single trace, the second service must learn the trace ID and the identity of the span that called it. Nothing makes this happen by itself. The information has to travel with the request, and the way it travels is standardized. Let's see how.
@@ -31,6 +31,9 @@ RabbitMQ is a popular open-source broker for messages: services hand messages to
 
 To keep the trace connected, the sender injects the context into the message's headers, and the consumer extracts it when it reads the message. Most OpenTelemetry libraries for messaging do this for you, and for the others you add the few lines yourself.
 
+## Kafka {#kafka}
+Apache Kafka is a platform for publishing and reading streams of messages. Like RabbitMQ, it lets messages carry headers, which is where the trace context goes.
+
 ## A worked example {#example}
 This program reads a `traceparent` header and splits it into its parts.
 
@@ -59,10 +62,10 @@ Now let's follow a request through a queue:
 |---|---|
 | 1 | The web service handles a request, with trace ID `0af7...`, and creates a producer span |
 | 2 | It injects `traceparent` into the message headers and puts the message on RabbitMQ |
-| 3 | A worker reads the message, extracts the header and starts a consumer span with the same trace ID |
-| 4 | The trace now shows web request, queue send and worker processing as one trace |
+| 3 | A worker reads the message, extracts the header and starts a consumer span linked to the producer span |
+| 4 | The link connects the worker's processing to the web request that caused it |
 
-Without step 2, the worker's spans would carry a new trace ID, and the trace would look as if the work had no cause. With a few minutes' work to inject and extract, the full path is visible.
+Messaging conventions use span links by default. For a single message, a library may also make the producer span the parent, which keeps everything in one trace. Without step 2, the worker could not tell what caused the work. With a few minutes' work to inject and extract, the full path is visible.
 
 ## A common mistake {#mistake}
 A common slip is to assume that context crosses a queue, a scheduled job or a thread pool automatically. It crosses HTTP calls when libraries are set up, and otherwise it needs explicit code. Another slip is to put secrets in baggage, which is copied into every outgoing request.

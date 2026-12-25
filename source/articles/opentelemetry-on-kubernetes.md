@@ -1,6 +1,6 @@
 # OpenTelemetry on Kubernetes
 
-**Covers:** CRD, Dockerfile, SSH
+**Covers:** CRD, Dockerfile, SSH, Operator, sidecar, init container, Java agent, bytecode
 
 ## Instrumenting a whole cluster without editing every image {#overview}
 Imagine a cluster with dozens of services written in different languages. Adding instrumentation to each one by hand is slow, and it can get out of date. Kubernetes has a way to extend itself, and OpenTelemetry uses it to do the work for you. To follow the mechanism you need three small terms, so let's take them first.
@@ -22,7 +22,21 @@ The OpenTelemetry Operator is a program that runs in your cluster and uses CRDs 
 - **Runs Collectors.** You create an `OpenTelemetryCollector` object that describes the Collector's configuration and deployment mode, such as a DaemonSet for agents or a Deployment for a gateway, and the Operator creates and updates the pods.
 - **Injects auto-instrumentation.** You create an `Instrumentation` object that says which exporter endpoint and settings to use. Then you add an annotation to a pod or deployment, such as `instrumentation.opentelemetry.io/inject-python: "true"`, and the Operator adds the instrumentation to the pod when it starts, with no change to the image or the Dockerfile.
 
-The language support covers Java, Python, Node.js, .NET and Go, with some differences in how mature each one is.
+The language support covers Java, Python, Node.js, .NET and Go. Go is different: it is off by default in the Operator, so you enable it first. It uses an eBPF agent in a privileged sidecar, and you must set `OTEL_GO_AUTO_TARGET_EXE` to the program's path.
+
+Check the protocol too. Python auto-instrumentation sends OTLP over HTTP only, so its endpoint uses port 4318, not the gRPC port 4317.
+
+## Sidecar {#sidecar}
+A sidecar is a helper container that runs in the same pod as your application and alongside it.
+
+## Init container {#init-container}
+An init container runs and finishes before the pod's main containers start. The Operator uses one to copy the Python instrumentation into place.
+
+## Java agent {#java-agent}
+A Java agent is a JAR file attached when the program starts. The OpenTelemetry Java agent adds instrumentation without source code changes.
+
+## Bytecode {#bytecode}
+Bytecode is the compiled form that the Java virtual machine runs. The agent changes it as classes load, which is why your source files stay untouched.
 
 ## A worked example {#example}
 Let's instrument a Python deployment without touching its image.
@@ -36,7 +50,7 @@ metadata:
   name: shop-instrumentation
 spec:
   exporter:
-    endpoint: http://otel-collector:4317
+    endpoint: http://otel-collector:4318
   sampler:
     type: parentbased_traceidratio
     argument: "0.25"

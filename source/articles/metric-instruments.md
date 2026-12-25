@@ -1,12 +1,12 @@
 # Metric instruments: counters, gauges and histograms
 
-**Covers:** Counter, Gauge, Histogram, Cumulative temporality, Delta temporality
+**Covers:** Counter, Gauge, Histogram, Cumulative temporality, Delta temporality, UpDownCounter
 
 ## Choosing the right shape for a number {#overview}
 A metric is a number measured over time, but numbers come in different shapes. The number of requests served only grows. The number of users online now goes up and down. The time that requests take is not one number at all, but a spread. OpenTelemetry has an instrument for each shape, and it also gives you a choice about how each report is sent. If you pick correctly, your graphs make sense. Let's take the instruments first.
 
 ## Counter {#counter}
-A counter is a metric instrument whose value only goes up, such as the total number of requests served, the number of errors or the bytes sent. It never decreases, and it resets only when the process restarts.
+A counter is a metric instrument whose value only goes up, such as the total number of requests served, the number of errors or the bytes sent. It never decreases, although it starts again from zero when the process restarts.
 
 You rarely look at the raw total. What matters is the rate, the increase per second or per minute, which a monitoring tool calculates from the total. "We served 1.2 million requests today" is less useful than "requests per second doubled at 14:00".
 
@@ -29,6 +29,9 @@ Its strength is resilience: if a report is lost, the next one still contains eve
 With delta temporality, each report shows only the change since the last report, and the count starts again after each one. The same counter would report 5, 7 and 4. It uses less memory in the application, because the application need not remember the whole history of every combination of labels.
 
 The risk is that if a report is lost, that part of the count is lost for good. Which choice to make usually depends on what the back end supports, because some prefer cumulative values and others prefer deltas.
+
+## UpDownCounter {#updowncounter}
+An UpDownCounter records increases and decreases, such as requests starting and finishing. Choose it when values from many sources can be added together, like queue sizes across pods. Choose a gauge when adding them makes no sense, like temperatures.
 
 ## A worked example {#example}
 These two programs show the difference between the two ways of reporting, and what a histogram records.

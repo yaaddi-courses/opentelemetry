@@ -1,6 +1,6 @@
 # The API and the SDK, and two ways to instrument
 
-**Covers:** API, SDK, No-op, Manual instrumentation, Auto-instrumentation
+**Covers:** API, SDK, No-op, Manual instrumentation, Auto-instrumentation, instrumentation, Express
 
 ## Why OpenTelemetry is split in two {#overview}
 OpenTelemetry deliberately separates the part your code talks to from the part that does the work. Why? Because it lets a library add telemetry without forcing a particular setup on the people who use that library. The split also shapes how telemetry gets into your code in the first place: by hand, or automatically. In this article we go through both ideas.
@@ -29,6 +29,12 @@ It gives you the most meaningful data, because you choose what to measure and wh
 Auto-instrumentation adds telemetry without any edits to your source code. Usually it attaches an agent that modifies the code as it loads, or it wraps popular libraries. In some languages, you start the application with one extra command and immediately get spans for incoming web requests, outgoing calls and database queries.
 
 It is the fastest way to start, and it covers the common frameworks. It cannot see your own business logic, and it may produce more data than you need. A good approach is to start with auto-instrumentation for broad coverage and add manual instrumentation where the detail matters.
+
+## Instrumentation {#instrumentation}
+Instrumentation is whatever makes a program emit telemetry. An instrumentation library does this for a framework or driver, so you do not write every span yourself.
+
+## Express {#express}
+Express is a popular web framework for Node.js. An instrumentation library for it creates spans for incoming requests.
 
 ## A worked example {#example}
 Let's say a Python service uses both approaches. First, the automatic part:

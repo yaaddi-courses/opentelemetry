@@ -1,6 +1,6 @@
 # Observability and the telemetry signals
 
-**Covers:** Observability, CPU, Trace, Metric, Log
+**Covers:** Observability, CPU, Trace, Metric, Log, telemetry, latency, severity
 
 ## Is it working, and why not? {#overview}
 A program deployed to many machines cannot be watched by looking at it. When something goes wrong, the questions come fast: what failed, for whom, since when and why? The ability to answer them from outside is called observability. It is built from data that the program sends out about itself, called telemetry, and three kinds of that data do most of the work. Let's meet them.
@@ -27,6 +27,15 @@ Metrics answer "how is the system doing, and is it getting worse?" They are the 
 A log is a separate, timestamped record of something that happened, usually a short message such as "payment declined for order 1042". Logs are the oldest and most familiar signal. They carry the most detail about an individual event, and you can read the actual words.
 
 Their weakness is volume and structure. A busy system writes millions of lines, and free text is hard to search. Logging with named fields makes logs far more useful.
+
+## Telemetry {#telemetry}
+Telemetry is the data a program sends out about itself while it runs. Traces, metrics and logs are all telemetry, and so are profiles.
+
+## Latency {#latency}
+Latency is the time an operation takes, for example from the moment a request arrives until the response is sent. Watch the slowest requests as well as the typical ones.
+
+## Severity {#severity}
+Severity is the level recorded on a log record, such as INFO, WARN or ERROR. It lets you show only the serious records, or raise an alert when errors increase.
 
 ## A worked example {#example}
 Customers report that checkout was slow between 14:00 and 14:10. Let's follow the three signals:
