@@ -4,7 +4,7 @@
   "description": "The vendor-neutral standard for traces, metrics, and logs — from a single span to a full Collector pipeline in production. The final deck (running OTel on Kubernetes) goes smoothly if you already know pods and Deployments — see this app's Kubernetes Fundamentals course first if those are new.",
   "image": "cover.png",
   "file": "opentelemetry.zip",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "tags": [
     "observability",
     "opentelemetry",
@@ -62,6 +62,11 @@
       "version": "1.2.0",
       "date": "2026-12-25",
       "notes": "Corrected technical errors, added cards on span status, span links and more, and new deck pictures."
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-26",
+      "notes": "Reworded trace, span, and temporality prompts to remove answer hints."
     }
   ],
   "toc": [
