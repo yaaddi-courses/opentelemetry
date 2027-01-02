@@ -1,0 +1,794 @@
+{
+ "id": "mock-07",
+ "title": "Simulated Exam 7",
+ "minutes": 90,
+ "spoken": false,
+ "sections": [
+  {
+   "title": "OTCA",
+   "pass": 45,
+   "questions": [
+    {
+     "prompt": "What is instrumentation?",
+     "options": [
+      "Sending collected telemetry to a backend for storage",
+      "Deciding which traces to keep",
+      "Adding the ability for software to emit telemetry",
+      "Building dashboards and alerts over telemetry"
+     ],
+     "answer": [
+      "Adding the ability for software to emit telemetry"
+     ],
+     "explain": "Instrumentation is what makes an application produce signals."
+    },
+    {
+     "prompt": "What is the batch span processor's default maximum export batch size?",
+     "options": [
+      "512 spans",
+      "128 spans",
+      "2048 spans",
+      "8192 spans"
+     ],
+     "answer": [
+      "512 spans"
+     ],
+     "explain": "The default maxExportBatchSize is 512."
+    },
+    {
+     "prompt": "Which two propagators are configured by default in SDK environment configuration?",
+     "options": [
+      "tracecontext and baggage",
+      "xray and b3multi",
+      "jaeger and baggage-legacy",
+      "b3 and jaeger"
+     ],
+     "answer": [
+      "tracecontext and baggage"
+     ],
+     "explain": "The default list is tracecontext,baggage."
+    },
+    {
+     "prompt": "What does a rising exporter 'send_failed' counter indicate?",
+     "options": [
+      "The sampler dropped traces before export",
+      "The receiver is not listening on any port",
+      "Data could not be delivered to the destination",
+      "Applications created spans with no attributes"
+     ],
+     "answer": [
+      "Data could not be delivered to the destination"
+     ],
+     "explain": "Check the backend and credentials."
+    },
+    {
+     "prompt": "Can zero-code and code-based instrumentation be used together?",
+     "options": [
+      "Only if each uses a different protocol",
+      "No, the agent rejects any manual API calls",
+      "Only when sampling is set to zero",
+      "Yes, manual spans can join the automatic ones"
+     ],
+     "answer": [
+      "Yes, manual spans can join the automatic ones"
+     ],
+     "explain": "Both share the same context."
+    },
+    {
+     "prompt": "What is a time series?",
+     "options": [
+      "A sorted list of spans in one trace",
+      "All data points of a metric across every attribute set",
+      "Values of one metric and attribute set over time",
+      "The log records of one request in order"
+     ],
+     "answer": [
+      "Values of one metric and attribute set over time"
+     ],
+     "explain": "Each unique attribute combination forms a series."
+    },
+    {
+     "prompt": "What can a metrics pipeline with the prometheus receiver and otlp exporter do?",
+     "options": [
+      "Instrument the scraped targets",
+      "Store metrics for long queries",
+      "Convert scraped metrics to OTLP",
+      "Create traces from each scrape"
+     ],
+     "answer": [
+      "Convert scraped metrics to OTLP"
+     ],
+     "explain": "Format translation."
+    },
+    {
+     "prompt": "Which setting enables TLS for a Collector connection?",
+     "options": [
+      "The name of the pipeline in the service section",
+      "The tls block of the receiver or exporter",
+      "The verbosity level of the debug exporter",
+      "The check_interval of the memory limiter"
+     ],
+     "answer": [
+      "The tls block of the receiver or exporter"
+     ],
+     "explain": "TLS is configured per component."
+    },
+    {
+     "prompt": "Which tail sampling policy keeps slow traces?",
+     "options": [
+      "latency",
+      "always_sample",
+      "boolean_attribute",
+      "status_code"
+     ],
+     "answer": [
+      "latency"
+     ],
+     "explain": "It compares trace duration with a threshold."
+    },
+    {
+     "prompt": "Which Kubernetes object runs one Collector on every node?",
+     "options": [
+      "StatefulSet",
+      "Deployment",
+      "CronJob",
+      "DaemonSet"
+     ],
+     "answer": [
+      "DaemonSet"
+     ],
+     "explain": "DaemonSets place one pod per node."
+    },
+    {
+     "prompt": "Which extension provides Go performance profiles of the Collector?",
+     "options": [
+      "oauth2client",
+      "pprof",
+      "health_check",
+      "zpages"
+     ],
+     "answer": [
+      "pprof"
+     ],
+     "explain": "pprof exposes profiles."
+    },
+    {
+     "prompt": "What is a span event?",
+     "options": [
+      "A span created by an event handler",
+      "A metric point recorded inside a span",
+      "A timestamped annotation within a span",
+      "A link to another trace with a timestamp"
+     ],
+     "answer": [
+      "A timestamped annotation within a span"
+     ],
+     "explain": "Events mark moments during the span."
+    },
+    {
+     "prompt": "A record has SeverityNumber 21. What level is this?",
+     "options": [
+      "FATAL",
+      "WARN",
+      "ERROR",
+      "TRACE"
+     ],
+     "answer": [
+      "FATAL"
+     ],
+     "explain": "21 to 24 is FATAL."
+    },
+    {
+     "prompt": "Which instrument must only receive non-negative increments?",
+     "options": [
+      "UpDownCounter",
+      "Histogram of temperatures",
+      "Counter",
+      "Observable Gauge"
+     ],
+     "answer": [
+      "Counter"
+     ],
+     "explain": "A Counter is monotonic."
+    },
+    {
+     "prompt": "Baggage set upstream is missing downstream. What should be checked first?",
+     "options": [
+      "That the histogram buckets are identical on both sides",
+      "That the baggage propagator is configured on both",
+      "That the Collector has zpages enabled",
+      "That both services use the same log level"
+     ],
+     "answer": [
+      "That the baggage propagator is configured on both"
+     ],
+     "explain": "The baggage propagator carries it."
+    },
+    {
+     "prompt": "An exporter configured for http/protobuf points to port 4317. What is the likely result?",
+     "options": [
+      "Spans are silently upgraded to gRPC",
+      "Export requests fail",
+      "The trace ID length changes",
+      "The sampler is turned off"
+     ],
+     "answer": [
+      "Export requests fail"
+     ],
+     "explain": "The protocol and port must match."
+    },
+    {
+     "prompt": "Is there a default limit on attribute value length?",
+     "options": [
+      "Yes, 64 characters",
+      "Yes, 128 characters per value",
+      "Yes, 1 kilobyte",
+      "No, there is none by default"
+     ],
+     "answer": [
+      "No, there is none by default"
+     ],
+     "explain": "The default is unlimited."
+    },
+    {
+     "prompt": "Which tool can set a resource attribute such as k8s.cluster.name on everything passing through?",
+     "options": [
+      "pprof extension",
+      "resource processor",
+      "zpages extension",
+      "otlp receiver"
+     ],
+     "answer": [
+      "resource processor"
+     ],
+     "explain": "Upsert a resource attribute."
+    },
+    {
+     "prompt": "p50 latency of 80 ms means what?",
+     "options": [
+      "Half of requests took 80 ms or less",
+      "The average request took 80 ms",
+      "Half of requests took longer than 160 ms",
+      "95% of requests took 80 ms or less"
+     ],
+     "answer": [
+      "Half of requests took 80 ms or less"
+     ],
+     "explain": "The 50th percentile is the median."
+    },
+    {
+     "prompt": "Why is exponential backoff used in retries?",
+     "options": [
+      "To avoid overwhelming a recovering destination",
+      "To keep spans in their original order",
+      "To make batches smaller on each attempt",
+      "To guarantee that no data is dropped"
+     ],
+     "answer": [
+      "To avoid overwhelming a recovering destination"
+     ],
+     "explain": "Gradually longer waits."
+    },
+    {
+     "prompt": "Why set the container memory limit above the memory_limiter limit?",
+     "options": [
+      "So exporters can skip retries",
+      "So the limiter acts before the system kills the process",
+      "So the queue can grow past the limiter",
+      "So the kernel frees memory before the limiter acts"
+     ],
+     "answer": [
+      "So the limiter acts before the system kills the process"
+     ],
+     "explain": "Headroom."
+    },
+    {
+     "prompt": "Which receiver collects CPU and memory readings of the machine?",
+     "options": [
+      "host_metrics",
+      "file_log",
+      "otlp",
+      "zipkin"
+     ],
+     "answer": [
+      "host_metrics"
+     ],
+     "explain": "It scrapes the host. Older releases call it hostmetrics."
+    },
+    {
+     "prompt": "Which of these belongs on a resource rather than on a span?",
+     "options": [
+      "http.route",
+      "exception.message",
+      "db.query.text",
+      "k8s.pod.name"
+     ],
+     "answer": [
+      "k8s.pod.name"
+     ],
+     "explain": "The pod is the producer of all the telemetry."
+    },
+    {
+     "prompt": "Why is vendor-neutral telemetry valuable?",
+     "options": [
+      "Backends agree to charge the same price",
+      "Instrumented code then needs no SDK configuration",
+      "You can change backends without re-instrumenting code",
+      "Every backend then offers the same queries"
+     ],
+     "answer": [
+      "You can change backends without re-instrumenting code"
+     ],
+     "explain": "Instrumentation is separate from the destination."
+    },
+    {
+     "prompt": "A service creates spans but the backend shows none and no errors appear. What is a likely cause?",
+     "options": [
+      "The spans have too few attributes",
+      "No SDK or exporter was registered",
+      "The trace ID is sixteen bytes long",
+      "The spans use kind INTERNAL"
+     ],
+     "answer": [
+      "No SDK or exporter was registered"
+     ],
+     "explain": "API calls are no-ops without an SDK."
+    },
+    {
+     "prompt": "In configuration file text, what does ${OTEL_SERVICE_NAME} do?",
+     "options": [
+      "Exports the value to Prometheus",
+      "Declares a new metric name",
+      "Comments out the whole line",
+      "Substitutes the variable's value"
+     ],
+     "answer": [
+      "Substitutes the variable's value"
+     ],
+     "explain": "Environment substitution is supported."
+    },
+    {
+     "prompt": "With limit_mib 400 and spike_limit_mib 100, where does refusing start?",
+     "options": [
+      "About 50 MiB",
+      "About 300 MiB",
+      "About 500 MiB",
+      "About 100 MiB"
+     ],
+     "answer": [
+      "About 300 MiB"
+     ],
+     "explain": "The soft limit is 400 minus 100."
+    },
+    {
+     "prompt": "A traces pipeline needs at least which components?",
+     "options": [
+      "A connector and a sampler",
+      "Two processors and a queue",
+      "A receiver and an exporter",
+      "A processor and an extension"
+     ],
+     "answer": [
+      "A receiver and an exporter"
+     ],
+     "explain": "Processors are optional."
+    },
+    {
+     "prompt": "Which exporter setting controls backoff on failures?",
+     "options": [
+      "retry_on_failure",
+      "sending_backoff_only",
+      "error_mode",
+      "failover_receiver"
+     ],
+     "answer": [
+      "retry_on_failure"
+     ],
+     "explain": "It sets intervals and maximum elapsed time."
+    },
+    {
+     "prompt": "What is the value of a histogram over only recording an average?",
+     "options": [
+      "It stores each request's full trace",
+      "It removes the need for units",
+      "It shows the shape of the distribution",
+      "It uses no memory in the application"
+     ],
+     "answer": [
+      "It shows the shape of the distribution"
+     ],
+     "explain": "Outliers remain visible."
+    },
+    {
+     "prompt": "An application developer wants to override a library's error judgement and mark success. Which status?",
+     "options": [
+      "Ok",
+      "Done",
+      "Error",
+      "Unset"
+     ],
+     "answer": [
+      "Ok"
+     ],
+     "explain": "Ok is a deliberate, final statement of success."
+    },
+    {
+     "prompt": "What does the SDK do with a span that is not recording?",
+     "options": [
+      "Promotes it to a root span",
+      "Ignores attributes set on it",
+      "Exports it with a warning",
+      "Stores it on the local disk"
+     ],
+     "answer": [
+      "Ignores attributes set on it"
+     ],
+     "explain": "Non-recording spans carry context only."
+    },
+    {
+     "prompt": "Which routing key does the load-balancing exporter use by default for traces?",
+     "options": [
+      "hostName",
+      "spanName",
+      "traceID",
+      "random"
+     ],
+     "answer": [
+      "traceID"
+     ],
+     "explain": "Trace-ID routing keeps traces whole."
+    },
+    {
+     "prompt": "Which signal shows which functions consume CPU time?",
+     "options": [
+      "Traces",
+      "Baggage",
+      "Metrics",
+      "Profiles"
+     ],
+     "answer": [
+      "Profiles"
+     ],
+     "explain": "Profiling samples call stacks to show where time is spent."
+    },
+    {
+     "prompt": "Which aggregation discards an instrument's measurements?",
+     "options": [
+      "Drop",
+      "Exponential histogram",
+      "Last value",
+      "Sum"
+     ],
+     "answer": [
+      "Drop"
+     ],
+     "explain": "The Drop aggregation produces no output."
+    },
+    {
+     "prompt": "In which unit is the stable HTTP request duration metric recorded?",
+     "options": [
+      "Milliseconds",
+      "Seconds",
+      "Microseconds",
+      "Minutes"
+     ],
+     "answer": [
+      "Seconds"
+     ],
+     "explain": "The unit is s."
+    },
+    {
+     "prompt": "What does the Collector's 'load balancer' in front of a gateway provide?",
+     "options": [
+      "A schema for attributes",
+      "Automatic instrumentation of applications",
+      "Long-term storage of traces",
+      "Distribution of traffic across replicas"
+     ],
+     "answer": [
+      "Distribution of traffic across replicas"
+     ],
+     "explain": "Spread load and fail over."
+    },
+    {
+     "prompt": "What is an event in OpenTelemetry's log model?",
+     "options": [
+      "A log record with a name identifying its kind",
+      "A span event that has been exported as a metric",
+      "A log record whose severity is FATAL",
+      "A resource change reported as a log record"
+     ],
+     "answer": [
+      "A log record with a name identifying its kind"
+     ],
+     "explain": "Events are log records with an EventName."
+    },
+    {
+     "prompt": "Where would you set the Collector's queue for a remote backend?",
+     "options": [
+      "In the protocol block of the OTLP receiver",
+      "In that exporter's sending_queue",
+      "In the resource processor",
+      "In service.extensions"
+     ],
+     "answer": [
+      "In that exporter's sending_queue"
+     ],
+     "explain": "Queues belong to exporters."
+    },
+    {
+     "prompt": "Why redact sensitive data in the Collector?",
+     "options": [
+      "It can be enforced before the application records it",
+      "The SDK is unable to filter attributes",
+      "It can be enforced centrally before data leaves",
+      "It makes TLS between Collectors unnecessary"
+     ],
+     "answer": [
+      "It can be enforced centrally before data leaves"
+     ],
+     "explain": "One policy for many services."
+    },
+    {
+     "prompt": "At a public API boundary you do not trust callers' trace headers. What is reasonable?",
+     "options": [
+      "Trust the sampled flag and continue the incoming trace",
+      "Start a new trace and link to the incoming context",
+      "Copy the incoming baggage onto every internal call",
+      "Reuse the caller's span ID for the server span"
+     ],
+     "answer": [
+      "Start a new trace and link to the incoming context"
+     ],
+     "explain": "A link keeps the relation without adopting it."
+    },
+    {
+     "prompt": "Which describes OpenTelemetry's 'signals' being independently usable?",
+     "options": [
+      "A service can adopt tracing without adopting metrics",
+      "All signals must share one exporter and backend",
+      "Metrics require tracing to supply context",
+      "Logs can be used after traces are enabled"
+     ],
+     "answer": [
+      "A service can adopt tracing without adopting metrics"
+     ],
+     "explain": "Signals are independent."
+    },
+    {
+     "prompt": "Which variable picks the metrics exporter?",
+     "options": [
+      "OTEL_EXPORTER_METER",
+      "OTEL_METRICS_SINK",
+      "OTEL_METRICS_EXPORTER",
+      "OTEL_METER_OUTPUT"
+     ],
+     "answer": [
+      "OTEL_METRICS_EXPORTER"
+     ],
+     "explain": "Values include otlp, prometheus, console, none."
+    },
+    {
+     "prompt": "Which variable overrides the OTLP endpoint for traces only?",
+     "options": [
+      "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+      "OTEL_TRACES_OTLP_ADDRESS",
+      "OTEL_EXPORTER_TRACES_SPECIFIC_ENDPOINT",
+      "OTEL_EXPORTER_TRACE_URL"
+     ],
+     "answer": [
+      "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"
+     ],
+     "explain": "The per-signal variable takes priority."
+    },
+    {
+     "prompt": "Which component could be replaced to produce trace IDs in a special format?",
+     "options": [
+      "Trace exporter",
+      "View",
+      "Sampler",
+      "ID generator"
+     ],
+     "answer": [
+      "ID generator"
+     ],
+     "explain": "The SDK allows a custom IdGenerator."
+    },
+    {
+     "prompt": "Which object is immutable and identifies the producer of telemetry?",
+     "options": [
+      "Span",
+      "Resource",
+      "Meter",
+      "Context carrier"
+     ],
+     "answer": [
+      "Resource"
+     ],
+     "explain": "The resource cannot change after creation."
+    },
+    {
+     "prompt": "Which value types can span attributes hold, among others?",
+     "options": [
+      "Only nested database records",
+      "Only integers and timestamps",
+      "Only strings that have one fixed length",
+      "Strings, booleans, numbers and arrays"
+     ],
+     "answer": [
+      "Strings, booleans, numbers and arrays"
+     ],
+     "explain": "Common attribute value types."
+    },
+    {
+     "prompt": "Which decision can a head sampler NOT base itself on?",
+     "options": [
+      "The trace ID of the new span",
+      "The parent's sampled flag",
+      "The final duration of the request",
+      "The span name given at creation time"
+     ],
+     "answer": [
+      "The final duration of the request"
+     ],
+     "explain": "Outcomes are unknown at the start."
+    },
+    {
+     "prompt": "Logs arrive without trace IDs although spans exist. What is a likely cause?",
+     "options": [
+      "The exporter compresses payloads",
+      "Logs are not emitted within the active context",
+      "The traces use more than one span kind",
+      "The metrics use delta temporality"
+     ],
+     "answer": [
+      "Logs are not emitted within the active context"
+     ],
+     "explain": "Context must be active and bridged."
+    },
+    {
+     "prompt": "Which attribute names the deployment environment, such as staging?",
+     "options": [
+      "service.deployment.environment.kind",
+      "host.deployment.stage",
+      "deployment.environment.name",
+      "env.release.kind"
+     ],
+     "answer": [
+      "deployment.environment.name"
+     ],
+     "explain": "This is the convention for the environment."
+    },
+    {
+     "prompt": "What does a propagator's extract operation do?",
+     "options": [
+      "Exports spans over OTLP",
+      "Reads context from a carrier",
+      "Writes the context into outgoing headers",
+      "Ends the current span"
+     ],
+     "answer": [
+      "Reads context from a carrier"
+     ],
+     "explain": "Used on the receiving side."
+    },
+    {
+     "prompt": "In a schema URL, what does the last path segment identify?",
+     "options": [
+      "The signal type",
+      "The exporter",
+      "The service name",
+      "The schema version"
+     ],
+     "answer": [
+      "The schema version"
+     ],
+     "explain": "Each version has its own URL."
+    },
+    {
+     "prompt": "Which pairing of provider and object is correct?",
+     "options": [
+      "LoggerProvider gives Logger",
+      "MeterProvider gives Tracer",
+      "TracerProvider gives Meter",
+      "LoggerProvider gives Sampler"
+     ],
+     "answer": [
+      "LoggerProvider gives Logger"
+     ],
+     "explain": "Each provider hands out its own signal's entry object."
+    },
+    {
+     "prompt": "What happens to resource attributes on telemetry from one SDK instance?",
+     "options": [
+      "They are added to the root span of each trace",
+      "They accompany traces but not metrics or logs",
+      "They accompany all signals that instance emits",
+      "They are copied into baggage for downstream services"
+     ],
+     "answer": [
+      "They accompany all signals that instance emits"
+     ],
+     "explain": "The resource is attached to everything the providers produce."
+    },
+    {
+     "prompt": "What is the outcome if you get a Tracer after the provider was shut down?",
+     "options": [
+      "The application crashes",
+      "The provider restarts itself",
+      "Old spans are exported again",
+      "You receive a no-op behaviour"
+     ],
+     "answer": [
+      "You receive a no-op behaviour"
+     ],
+     "explain": "Safe no-op."
+    },
+    {
+     "prompt": "Which component sends data out of the Collector?",
+     "options": [
+      "Receiver",
+      "Processor",
+      "Connector input",
+      "Exporter"
+     ],
+     "answer": [
+      "Exporter"
+     ],
+     "explain": "Exporters deliver to destinations."
+    },
+    {
+     "prompt": "What is the advantage of an exponential histogram?",
+     "options": [
+      "It keeps each raw measurement",
+      "It works with cumulative temporality only",
+      "It needs no unit on the instrument",
+      "Good resolution without choosing bounds by hand"
+     ],
+     "answer": [
+      "Good resolution without choosing bounds by hand"
+     ],
+     "explain": "Buckets are derived from a scale."
+    },
+    {
+     "prompt": "Where would you record the number of rows returned by a query?",
+     "options": [
+      "As the trace state",
+      "As the span's status",
+      "As the span's kind",
+      "As a span attribute"
+     ],
+     "answer": [
+      "As a span attribute"
+     ],
+     "explain": "Attributes hold operation detail."
+    },
+    {
+     "prompt": "How does the Operator add auto-instrumentation to a pod?",
+     "options": [
+      "From an annotation plus an Instrumentation resource",
+      "By rebuilding the image with the agent included",
+      "By adding a SERVICE label to the Collector's ConfigMap",
+      "By changing the container command in the Deployment by hand"
+     ],
+     "answer": [
+      "From an annotation plus an Instrumentation resource"
+     ],
+     "explain": "Injection happens at pod creation."
+    },
+    {
+     "prompt": "An availability SLI is often computed as what?",
+     "options": [
+      "The count of alerts fired each week",
+      "The number of pods divided by nodes",
+      "Total errors multiplied by average latency",
+      "Good requests divided by all valid requests"
+     ],
+     "answer": [
+      "Good requests divided by all valid requests"
+     ],
+     "explain": "A ratio of good events to total events."
+    }
+   ]
+  }
+ ]
+}

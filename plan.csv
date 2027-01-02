@@ -1,11 +1,20 @@
 section,deck,pack,level,keywords,terms,kind,main_card_id
 Foundations,What Observability Actually Means,What does 'observability' mean?,1,Observability,Observability,teach,1
+Foundations,What Observability Actually Means,'99.9% succeed monthly' is an:,1,SLI|SLO,SLI|SLO,teach,342
+Foundations,What Observability Actually Means,Which golden signal says how full a resource is?,1,Golden signals,Golden signals,teach,346
 Foundations,"The Signals: Traces, Metrics, Logs, and Profiles",Which signal shows a request's path?,1,Trace|Metric|Log,Trace|Metric|Log,teach,8
 Foundations,Why OpenTelemetry Exists,What problem did OTel solve?,1,Vendor lock-in|OpenTracing|OpenCensus|CNCF,Vendor lock-in|OpenTracing|OpenCensus|CNCF,teach,15
+Foundations,Why OpenTelemetry Exists,What defines OpenTelemetry's cross-language requirements?,1,What defines OpenTelemetry's cross-language requirements?,,teach,612
 Foundations,Vendor-Neutral vs. Proprietary Agents,Switching backends with OTel needs:,1,Collector,Collector,teach,22
 SDK & Instrumentation,The API vs. SDK Separation,Libraries should depend on the OTel:,1,No-op,No-op,teach,29
+SDK & Instrumentation,The API vs. SDK Separation,Which object creates Tracers?,1,TracerProvider,TracerProvider,teach,358
+SDK & Instrumentation,The API vs. SDK Separation,The name passed when getting a Tracer identifies the:,1,Instrumentation scope,Instrumentation scope,teach,362
+SDK & Instrumentation,The API vs. SDK Separation,An SDK cannot reach its backend. What should happen?,1,Error handling,Error handling,teach,366
+SDK & Instrumentation,The API vs. SDK Separation,Why check isRecording before costly work?,1,Why check isRecording before costly work?,,teach,543
 SDK & Instrumentation,Instrumentation Libraries vs. Manual Instrumentation,What can create Express request spans automatically?,1,Span|Manual instrumentation,Span|Manual instrumentation,teach,36
 SDK & Instrumentation,"Auto-Instrumentation, Briefly",Auto-instrumentation usually needs:,1,Auto-instrumentation,Auto-instrumentation,teach,43
+SDK & Instrumentation,"Auto-Instrumentation, Briefly",Which command auto-instruments a Python app?,1,Java agent|opentelemetry-instrument,Java agent|opentelemetry-instrument,teach,426
+SDK & Instrumentation,"Auto-Instrumentation, Briefly",A library calling the OTel API itself is:,1,A library calling the OTel API itself is:,,teach,482
 Traces,What a Trace Actually Is,A trace represents:,1,A trace represents:,,teach,50
 Traces,What a Span Represents,A span always has a:,1,A span always has a:,,teach,57
 Traces,What a Span Represents,A failed operation sets span status to:,1,Span status,Span status,teach,322
@@ -14,25 +23,74 @@ Traces,Span Kind,Handling an incoming request is span kind:,2,Span kind,Span kin
 Traces,Parent-Child Span Relationships,Calling another service creates a:,2,Root span,Root span,teach,78
 Traces,Parent-Child Span Relationships,"To relate spans without parent-child, use:",2,Span link,Span link,teach,326
 Traces,Trace ID and Span ID,All spans in a trace share the:,2,Span ID,Span ID,teach,85
+Traces,Trace ID and Span ID,Which part of SpanContext says the trace is sampled?,1,SpanContext|Trace flags|tracestate,SpanContext|Trace flags|tracestate,teach,370
+Traces,Trace ID and Span ID,A remote SpanContext (IsRemote) came from:,1,A remote SpanContext (IsRemote) came from:,,teach,553
 Context Propagation,W3C Trace Context Propagation,W3C Trace Context propagates via an:,2,W3C Trace Context|traceparent,W3C Trace Context|traceparent,teach,92
 Context Propagation,Baggage: Carrying Business Context,Baggage carries:,2,Baggage,Baggage,teach,99
 Context Propagation,Context Propagation Across Service Boundaries,Injecting context happens on the:,2,Injecting context happens on the:,,teach,106
+Context Propagation,Context Propagation Across Service Boundaries,Which propagators are on by default?,1,Propagator,Propagator,teach,418
+Context Propagation,Context Propagation Across Service Boundaries,Service B always starts a new trace. Check first:,1,Broken trace,Broken trace,teach,422
+Context Propagation,Context Propagation Across Service Boundaries,Which header belongs to B3 propagation?,1,Which header belongs to B3 propagation?,,teach,557
 Metrics & Logs,"Metrics: Counters, Gauges, and Histograms",A metric that only increases is a:,2,Counter|Gauge|Histogram,Counter|Gauge|Histogram,teach,113
 Metrics & Logs,"Metrics: Counters, Gauges, and Histograms",Which instrument adds and subtracts active requests?,2,UpDownCounter,UpDownCounter,teach,330
+Metrics & Logs,"Metrics: Counters, Gauges, and Histograms",Which figure exposes the slow tail?,1,Percentile,Percentile,teach,350
+Metrics & Logs,"Metrics: Counters, Gauges, and Histograms",Memory read at collection time needs:,1,Asynchronous instrument,Asynchronous instrument,teach,382
+Metrics & Logs,"Metrics: Counters, Gauges, and Histograms","To drop one metric attribute, use:",1,Metric view,Metric view,teach,386
 Metrics & Logs,Metric Aggregation Temporality,Reporting the total since start is called:,2,Cumulative temporality|Delta temporality,Cumulative temporality|Delta temporality,teach,120
+Metrics & Logs,Metric Aggregation Temporality,Which histogram needs no hand-picked bucket bounds?,1,Exponential histogram,Exponential histogram,teach,390
 Metrics & Logs,Structured Logs in OpenTelemetry,A structured OTel log record has a field for:,2,A structured OTel log record has a field for:,,teach,127
+Metrics & Logs,Structured Logs in OpenTelemetry,Which SeverityNumber means an error?,1,SeverityNumber,SeverityNumber,teach,374
+Metrics & Logs,Structured Logs in OpenTelemetry,How do existing logs reach OpenTelemetry?,1,Log appender,Log appender,teach,378
 Metrics & Logs,"Correlating Logs, Traces, and Metrics",What links a log to its trace?,2,What links a log to its trace?,,teach,134
+Metrics & Logs,"Correlating Logs, Traces, and Metrics",What links a metric spike to traces?,1,Exemplar,Exemplar,teach,354
 Metrics & Logs,Resource Attributes,service.name is a:,3,Resource attribute|service.name,Resource attribute|service.name,teach,141
+Metrics & Logs,Resource Attributes,Which attribute tells replicas apart?,1,Which attribute tells replicas apart?,,teach,506
 Metrics & Logs,Semantic Conventions,http.request.method comes from OTel's:,3,Semantic conventions,Semantic conventions,teach,148
+Metrics & Logs,Semantic Conventions,What maps renamed attributes between versions?,1,Schema URL,Schema URL,teach,478
+Metrics & Logs,Semantic Conventions,Which attribute holds a client's full URL?,1,Which attribute holds a client's full URL?,,teach,488
+Metrics & Logs,Semantic Conventions,Which attribute names an exception's class?,1,Which attribute names an exception's class?,,teach,492
+Metrics & Logs,Semantic Conventions,Which attribute names a queue or topic?,1,Which attribute names a queue or topic?,,teach,498
+Metrics & Logs,Semantic Conventions,Emit old and new HTTP conventions with:,1,Emit old and new HTTP conventions with:,,teach,502
 The Collector,The OpenTelemetry Protocol (OTLP),OTLP is OpenTelemetry's:,3,OTLP is OpenTelemetry's:,,teach,155
+The Collector,The OpenTelemetry Protocol (OTLP),The default OTLP/HTTP port is:,1,OTLP ports,OTLP ports,teach,430
+The Collector,The OpenTelemetry Protocol (OTLP),Which variable picks gRPC or HTTP?,1,Which variable picks gRPC or HTTP?,,teach,511
+The Collector,The OpenTelemetry Protocol (OTLP),An OTLP server answers 503. The client:,1,An OTLP server answers 503. The client:,,teach,518
 The Collector,Exporters: Where Telemetry Goes,An exporter's job is to:,3,Exporter,Exporter,teach,162
+The Collector,Exporters: Where Telemetry Goes,Which span processor suits production traffic?,1,BatchSpanProcessor|SimpleSpanProcessor,BatchSpanProcessor|SimpleSpanProcessor,teach,394
+The Collector,Exporters: Where Telemetry Goes,What pushes metrics every 60 seconds?,1,MetricReader,MetricReader,teach,398
+The Collector,Exporters: Where Telemetry Goes,Which keeps queued data across a Collector restart?,1,Retry|Sending queue|file_storage,Retry|Sending queue|file_storage,teach,466
+The Collector,Exporters: Where Telemetry Goes,A bigger exporter queue_size gives:,1,A bigger exporter queue_size gives:,,teach,567
 The Collector,"The OpenTelemetry Collector, Briefly",The Collector sits between the app and the:,3,The Collector sits between the app and the:,,teach,169
+The Collector,"The OpenTelemetry Collector, Briefly",Which extension serves live debug pages?,1,health_check|zPages,health_check|zPages,teach,442
+The Collector,"The OpenTelemetry Collector, Briefly",Which tool builds your own Collector distribution?,1,Collector distribution|ocb,Collector distribution|ocb,teach,446
+The Collector,"The OpenTelemetry Collector, Briefly",Two --config arguments make the Collector:,1,Two --config arguments make the Collector:,,teach,561
+The Collector,"The OpenTelemetry Collector, Briefly",Where is TLS set for Collector connections?,1,Where is TLS set for Collector connections?,,teach,572
+The Collector,"The OpenTelemetry Collector, Briefly",Which receiver reads log files?,1,Which receiver reads log files?,,teach,591
 The Collector,"Collector Pipelines: Receivers, Processors, Exporters",Order the Collector pipeline stages.,3,Receiver|Processor,Receiver|Processor,teach,176
+The Collector,"Collector Pipelines: Receivers, Processors, Exporters",Where is a receiver actually switched on?,1,service section,service section,teach,434
+The Collector,"Collector Pipelines: Receivers, Processors, Exporters",What turns spans into metrics across pipelines?,1,Connector,Connector,teach,438
+The Collector,"Collector Pipelines: Receivers, Processors, Exporters",Which connector derives request metrics from spans?,1,Which connector derives request metrics from spans?,,teach,577
 The Collector,Common Collector Processors,Which processor prevents OOM crashes?,3,Which processor prevents OOM crashes?,,teach,183
+The Collector,Common Collector Processors,Which language writes transform processor statements?,1,transform processor|OTTL,transform processor|OTTL,teach,450
+The Collector,Common Collector Processors,Which processor adds pod and namespace names?,1,resource_detection|k8s_attributes,resource_detection|k8s_attributes,teach,454
+The Collector,Common Collector Processors,Which processor edits resource attributes?,1,Which processor edits resource attributes?,,teach,582
 Sampling & Scale,Sampling: Why You Can't Keep Everything,Sampling mainly controls:,3,Sampling,Sampling,teach,190
+Sampling & Scale,Sampling: Why You Can't Keep Everything,The default SDK sampler is:,1,TraceIdRatioBased|ParentBased,TraceIdRatioBased|ParentBased,teach,414
+Sampling & Scale,Sampling: Why You Can't Keep Everything,Which sampler lets a backend set rates?,1,Which sampler lets a backend set rates?,,teach,548
 Sampling & Scale,Head-Based vs. Tail-Based Sampling,Deciding before the trace finishes is:,3,Head-based sampling|Tail-based sampling,Head-based sampling|Tail-based sampling,teach,197
+Sampling & Scale,Head-Based vs. Tail-Based Sampling,Which tail policy keeps slow traces?,1,Which tail policy keeps slow traces?,,teach,587
 The Collector,Deploying the Collector: Agent vs. Gateway Pattern,A Collector as a K8s DaemonSet is the:,3,Agent pattern|Gateway pattern,Agent pattern|Gateway pattern,teach,204
+The Collector,Deploying the Collector: Agent vs. Gateway Pattern,Which exporter keeps a trace together?,1,Load-balancing exporter,Load-balancing exporter,teach,458
+The Collector,Deploying the Collector: Agent vs. Gateway Pattern,The backend is saturated. Adding Collectors will:,1,Scaling signals,Scaling signals,teach,462
+The Collector,Deploying the Collector: Agent vs. Gateway Pattern,gRPC behind a connection-level balancer often:,1,gRPC behind a connection-level balancer often:,,teach,603
 SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",A resource detector auto-fills:,4,Resource detector,Resource detector,teach,211
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",Which variable sets several resource attributes?,1,OTEL_SERVICE_NAME|OTEL_RESOURCE_ATTRIBUTES,OTEL_SERVICE_NAME|OTEL_RESOURCE_ATTRIBUTES,teach,402
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",Which variable points to an SDK configuration file?,1,Declarative configuration,Declarative configuration,teach,406
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors","To tag every new span, write a:",1,Custom SDK component,Custom SDK component,teach,410
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",Which value turns trace export off?,1,Which value turns trace export off?,,teach,523
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",Which variable sets the metric export interval?,1,Which variable sets the metric export interval?,,teach,527
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",Default maximum attributes on one span:,1,Default maximum attributes on one span:,,teach,532
+SDK & Instrumentation,"SDK Configuration: Samplers, Exporters, Resource Detectors",What does OTEL_LOG_LEVEL control?,1,What does OTEL_LOG_LEVEL control?,,teach,537
 SDK & Instrumentation,Instrumenting an HTTP Service,An HTTP server span typically records:,4,An HTTP server span typically records:,,teach,218
 SDK & Instrumentation,Instrumenting an HTTP Service,A good HTTP server span name is:,4,http.route,http.route,teach,334
 SDK & Instrumentation,Instrumenting Database Calls,db.system.name as an attribute records the:,4,db.system.name as an attribute records the:,,teach,225
@@ -41,5 +99,9 @@ Sampling & Scale,Continuous Profiling as a Fourth Signal,Continuous profiling ma
 Putting It Together,Choosing a Backend,Switching from Jaeger to a new backend changes:,4,Switching from Jaeger to a new backend changes:,,teach,246
 Putting It Together,Choosing a Backend,"Before picking a backend, first check:",4,"Before picking a backend, first check:",,teach,338
 Putting It Together,Common Pitfalls,A raw user ID on every metric risks:,4,Cardinality,Cardinality,teach,253
+Putting It Together,Common Pitfalls,"To check what a pipeline really receives, add the:",1,debug exporter,debug exporter,teach,470
+Putting It Together,Common Pitfalls,Which metric counts failed exports?,1,Internal telemetry,Internal telemetry,teach,474
+Putting It Together,Common Pitfalls,Children start before parents across hosts. Why?,1,Children start before parents across hosts. Why?,,teach,607
 Putting It Together,OpenTelemetry on Kubernetes,The OTel Operator manages Collectors as K8s:,4,The OTel Operator manages Collectors as K8s:,,teach,260
+Putting It Together,OpenTelemetry on Kubernetes,What shares scrape targets among Collectors?,1,What shares scrape targets among Collectors?,,teach,597
 Review,Recap: Key Terms,Match each term to its meaning.,4,OpenTracing|OpenCensus|CNCF|No-op|Root span|W3C Trace Context|Baggage|Gauge|Histogram|Cumulative temporality|Delta temporality|Span attribute|service.name|Semantic conventions|Head-based sampling|Tail-based sampling|Agent pattern|Gateway pattern|Resource detector|Context propagation|Continuous profiling|Cardinality,,review,268

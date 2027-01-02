@@ -116,3 +116,33 @@ backends,"Systems that receive, store and let you search telemetry.",,22,backend
 pods,The smallest units Kubernetes runs: each holds one or more containers.,https://kubernetes.io/docs/concepts/workloads/pods/,330,resources-describe-the-producer#pod
 Unset,The default span status: no error was reported.,https://opentelemetry.io/docs/concepts/signals/traces/,322,span-status-links-and-events#span-status
 Ok,The span status that explicitly marks an operation as successful.,https://opentelemetry.io/docs/concepts/signals/traces/,322,span-status-links-and-events#span-status
+SLI,"Service level indicator: a measured number showing how good a service is, such as the share of successful requests.",https://sre.google/sre-book/service-level-objectives/,343,analysing-telemetry#sli
+SLO,"Service level objective: the target set for an indicator, such as 99.9% successful requests.",https://sre.google/workbook/implementing-slos/,343,analysing-telemetry#slo
+golden signals,"Latency, traffic, errors and saturation: four measures for watching a user-facing service.",https://sre.google/sre-book/monitoring-distributed-systems/,347,analysing-telemetry#golden-signals
+percentile,"The value that a given share of measurements stays within, such as 95 percent of requests.",https://en.wikipedia.org/wiki/Percentile,351,analysing-telemetry#percentile
+exemplar,"A sample measurement kept with a metric, together with the trace it came from.",https://opentelemetry.io/docs/specs/otel/metrics/data-model/#exemplars,355,analysing-telemetry#exemplar
+TracerProvider,The SDK object that holds tracing setup and hands out Tracers.,https://opentelemetry.io/docs/specs/otel/trace/api/#tracerprovider,359,sdk-pipelines-and-configuration#tracerprovider
+instrumentation scope,The name and version of the code that produced a piece of telemetry.,https://opentelemetry.io/docs/concepts/instrumentation-scope/,363,sdk-pipelines-and-configuration#instrumentation-scope
+SpanContext,"The part of a span that travels with a request: trace ID, span ID, flags and state.",https://opentelemetry.io/docs/specs/otel/trace/api/#spancontext,371,sdk-pipelines-and-configuration#spancontext
+tracestate,A W3C header where tracing systems keep their own key-value data.,https://www.w3.org/TR/trace-context/#tracestate-header,371,sdk-pipelines-and-configuration#tracestate
+SeverityNumber,A log record field from 1 to 24 giving how serious the event is.,https://opentelemetry.io/docs/specs/otel/logs/data-model/#field-severitynumber,375,sdk-pipelines-and-configuration#severity-number
+log appender,A bridge that passes records from a logging library into OpenTelemetry.,https://opentelemetry.io/docs/specs/otel/logs/supplementary-guidelines/#how-to-create-a-log4j-log-appender,379,sdk-pipelines-and-configuration#log-appender
+asynchronous instrument,A metric instrument whose value is read by a callback at collection time.,https://opentelemetry.io/docs/specs/otel/metrics/api/#synchronous-and-asynchronous-instruments,383,sdk-pipelines-and-configuration#asynchronous-instrument
+metric view,An SDK rule that changes which metrics are produced and how.,https://opentelemetry.io/docs/specs/otel/metrics/sdk/#view,387,sdk-pipelines-and-configuration#metric-view
+exponential histogram,A histogram whose bucket boundaries follow a scale instead of a list you choose.,https://opentelemetry.io/docs/specs/otel/metrics/data-model/#exponentialhistogram,391,sdk-pipelines-and-configuration#exponential-histogram
+BatchSpanProcessor,The SDK part that queues finished spans and exports them in groups.,https://opentelemetry.io/docs/specs/otel/trace/sdk/#batching-processor,395,sdk-pipelines-and-configuration#batch-span-processor
+MetricReader,The SDK part that collects metrics and hands them to an exporter.,https://opentelemetry.io/docs/specs/otel/metrics/sdk/#metricreader,399,sdk-pipelines-and-configuration#metric-reader
+declarative configuration,Setting up the SDK from a YAML file instead of many variables.,https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/,407,sdk-pipelines-and-configuration#declarative-configuration
+ParentBased,A sampler that follows the parent span's sampling decision.,https://opentelemetry.io/docs/specs/otel/trace/sdk/#parentbased,415,sdk-pipelines-and-configuration#parentbased
+TraceIdRatioBased,"A sampler that keeps a set share of traces, decided from the trace ID.",https://opentelemetry.io/docs/specs/otel/trace/sdk/#traceidratiobased,415,sdk-pipelines-and-configuration#traceidratiobased
+propagator,The object that writes context into headers and reads it back.,https://opentelemetry.io/docs/specs/otel/context/api-propagators/,419,sdk-pipelines-and-configuration#propagator
+eBPF,"A Linux technology for running small safe programs in the kernel, used to observe applications.",https://ebpf.io/,427,sdk-pipelines-and-configuration#ebpf
+connector,A Collector component that ends one pipeline and starts another.,https://opentelemetry.io/docs/collector/configuration/#connectors,439,running-and-debugging-the-collector#connector
+zpages,A Collector extension serving live debug pages over HTTP.,https://github.com/open-telemetry/opentelemetry-collector/tree/main/extension/zpagesextension,443,running-and-debugging-the-collector#zpages
+health_check,A Collector extension with a status endpoint for health probes.,https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/healthcheckextension,443,running-and-debugging-the-collector#health-check
+ocb,OpenTelemetry Collector Builder: a tool that builds a Collector from chosen components.,https://opentelemetry.io/docs/collector/extend/ocb/,447,running-and-debugging-the-collector#ocb
+OTTL,"OpenTelemetry Transformation Language, used to change or drop telemetry in the Collector.",https://opentelemetry.io/docs/collector/transforming-telemetry/,451,running-and-debugging-the-collector#ottl
+k8s_attributes,A Collector processor that adds Kubernetes pod details to telemetry.,https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/k8sattributesprocessor,455,running-and-debugging-the-collector#k8sattributes
+file_storage,"A Collector extension that keeps data on disk, so a queue survives restarts.",https://opentelemetry.io/docs/collector/resiliency/,467,running-and-debugging-the-collector#file-storage
+debug exporter,A Collector exporter that prints telemetry to the console for troubleshooting.,https://opentelemetry.io/docs/collector/troubleshooting/,471,running-and-debugging-the-collector#debug-exporter
+schema URL,An address naming the version of the telemetry schema that data follows.,https://opentelemetry.io/docs/specs/otel/schemas/#schema-url,479,running-and-debugging-the-collector#schema-url
